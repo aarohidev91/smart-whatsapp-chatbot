@@ -1,4 +1,7 @@
-ignoredBuiltDependencies:
+packages:
+  - "."
+
+onlyBuiltDependencies:
   - '@whiskeysockets/baileys'
   - protobufjs
   - sharp

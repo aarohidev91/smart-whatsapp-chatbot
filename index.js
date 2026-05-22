@@ -21,8 +21,8 @@ import http from 'http';
 dotenv.config();
 
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const AUTH_DIR = 'baileys_auth_info';
 const PORT = process.env.PORT || 3000;
 
@@ -98,7 +98,7 @@ Assistant:
 
     const reply =
       res.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-      'I’m not sure about that yet — could you rephrase?';
+      "I'm not sure about that yet -- could you rephrase?";
 
     // Save conversation context
     updateMemory(user, 'user', message);
@@ -211,7 +211,7 @@ http
           status: 'online',
           uptime: Math.floor(process.uptime()),
           timestamp: new Date().toISOString(),
-          model: 'Gemini 2.5 Flash',
+          model: GEMINI_MODEL,
         })
       );
     } else {

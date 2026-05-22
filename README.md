@@ -63,6 +63,9 @@ Now, open the `.env` file and add your **Gemini API Key**:
 # Get your API key from https://aistudio.google.com/apikey
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
 
+# Gemini model (update this when a newer model is released)
+GEMINI_MODEL=gemini-2.5-flash
+
 # Other variables (defaults are usually fine)
 PORT=3000
 ```
@@ -87,10 +90,11 @@ On the first run, a **QR code** will appear in your terminal. Scan it with your 
 
 ## 🔒 Environment Variables
 
-| Variable            | Description                                                                 | Default |
-| ------------------- | --------------------------------------------------------------------------- | ------- |
-| `GEMINI_API_KEY`    | **Required.** Your API key for the Google Gemini AI.                        | `null`  |
-| `PORT`              | The port for the health check server.                                       | `3000`  |
+| Variable            | Description                                                                 | Default            |
+| ------------------- | --------------------------------------------------------------------------- | ------------------ |
+| `GEMINI_API_KEY`    | **Required.** Your API key for the Google Gemini AI.                        | `null`             |
+| `GEMINI_MODEL`      | The Gemini model to use (e.g. `gemini-2.5-flash`, `gemini-2.5-pro`).        | `gemini-2.5-flash` |
+| `PORT`              | The port for the health check server.                                       | `3000`             |
 
 ---
 
