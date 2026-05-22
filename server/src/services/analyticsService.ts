@@ -38,6 +38,12 @@ export async function getDashboardStats(userId: string) {
 }
 
 export async function getProjectAnalytics(projectId: string) {
+  const projectTaskIds = await prisma.task.findMany({
+    where: { projectId },
+    select: { id: true },
+  });
+  const taskIds = projectTaskIds.map((t) => t.id);
+
   const [tasksByStatus, tasksByPriority, tasksByAssignee, recentActivity] = await Promise.all([
     prisma.task.groupBy({
       by: ["status"],
@@ -55,7 +61,7 @@ export async function getProjectAnalytics(projectId: string) {
       _count: true,
     }),
     prisma.activityLog.findMany({
-      where: { entityType: "task" },
+      where: { entityType: "task", entityId: { in: taskIds } },
       orderBy: { createdAt: "desc" },
       take: 20,
       include: { user: { select: { id: true, name: true } } },
