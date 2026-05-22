@@ -1,17 +1,11 @@
-# Dependencies
-/node_modules
-
-# Environment variables
+node_modules/
+dist/
+.next/
 .env
-
-# Session data
-.wwebjs_auth/
-session-data/
-baileys_auth_info/
-whatsapp-auth/
-
-# Cache
-.wwebjs_cache/
-
-# PNPM
-pnpm-lock.yaml
+.env.local
+*.log
+.DS_Store
+coverage/
+.turbo/
+server/prisma/*.db
+server/prisma/migrations/
