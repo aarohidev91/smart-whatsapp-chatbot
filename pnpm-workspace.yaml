@@ -1,4 +1,0 @@
-ignoredBuiltDependencies:
-  - '@whiskeysockets/baileys'
-  - protobufjs
-  - sharp
