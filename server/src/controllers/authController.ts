@@ -15,6 +15,11 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+export const updateProfileSchema = z.object({
+  name: z.string().min(2).max(100).optional(),
+  avatar: z.string().url().optional(),
+});
+
 export async function register(req: Request, res: Response, next: NextFunction) {
   try {
     const data = registerSchema.parse(req.body);
@@ -46,7 +51,8 @@ export async function getProfile(req: AuthRequest, res: Response, next: NextFunc
 
 export async function updateProfile(req: AuthRequest, res: Response, next: NextFunction) {
   try {
-    const user = await authService.updateProfile(req.user!.userId, req.body);
+    const data = updateProfileSchema.parse(req.body);
+    const user = await authService.updateProfile(req.user!.userId, data);
     sendSuccess(res, user);
   } catch (err) {
     next(err);
