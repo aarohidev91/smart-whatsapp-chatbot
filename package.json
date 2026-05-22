@@ -1,0 +1,39 @@
+{
+  "name": "smart-whatsapp-chatbot",
+  "version": "2.0.0",
+  "description": "Next-Gen WhatsApp Chatbot powered by Gemini AI + Baileys (Multilingual & Context-Aware)",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "NODE_ENV=development node --watch index.js",
+    "clean": "rm -rf baileys_auth_info node_modules pnpm-lock.yaml package-lock.json",
+    "reinstall": "pnpm run clean && pnpm install",
+    "logs": "tail -f logs/*.log || echo 'No logs yet, start the bot first!'",
+    "prepare": "echo '✅ Project setup ready. Run pnpm start to launch the bot.'"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.7.23",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "keywords": [
+    "whatsapp-bot",
+    "chatbot",
+    "baileys",
+    "gemini-ai",
+    "multilingual",
+    "chatgpt-like",
+    "ai-assistant",
+    "contextual-bot"
+  ],
+  "author": "Aman Kumar",
+  "license": "MIT"
+}
